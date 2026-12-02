@@ -4,7 +4,8 @@ import os
 parser = argparse.ArgumentParser()
 parser.add_argument("-n", "--maxEvents", help="Number of events to run", type=int, default=1000)
 parser.add_argument("-s", "--sample", help="Sample to use", choices=["SUSY200PU", "SUSY0PU", "ttbar200PU", "ttbar0PU", 
-                                                                     "dMuGun200PU", "dMuGun0PU", "deGun200PU", "deGun0PU"], default="SUSY200PU")
+                                                                     "dMuGun200PU", "dMuGun0PU", "deGun200PU", "deGun0PU",
+                                                                     "ggH_125_30_50_b"], default="SUSY200PU")
 parser.add_argument("-t", "--nThreads", help="Number of cores/threads", type=int, default=1)
 parser.add_argument("--algo", help="Algorithm to use", 
                     choices=["HYBRID", "HYBRID_DISPLACED", "HYBRID_NEWKF", "HYBRID_SIM_DISPLACED", "HYBRID_SIM"], default="HYBRID")
@@ -29,6 +30,7 @@ maxMem = 2000*args.nThreads
 
 #copied from https://twiki.cern.ch/twiki/bin/viewauth/CMS/L1TrackMC?extralog=-%20caching%20topic#CMSSW_20_1_0_pre1_or_very_simila
 # as of 2026-10-26
+
 samples = {
             "SUSY200PU":"/RelValDisplacedSUSY_14TeV/CMSSW_20_0_0_patch1-PU_150X_mcRun4_realistic_v1_STD_D121_RegeneratedGS_PU_20260904_125332_RV11-v1/GEN-SIM-DIGI-RAW",
      	    "SUSY0PU":"/RelValDisplacedSUSY_14TeV/CMSSW_20_0_0_patch1-150X_mcRun4_realistic_v1_Run4_D121_pp_noPU_STD_Reference_20260903_192421_RV19-v1/GEN-SIM-DIGI-RAW",
@@ -38,6 +40,7 @@ samples = {
             "dMuGun200PU":"/RelValDoubleMuFlatPt1To100Dxy100GunProducer/CMSSW_20_1_0_pre1-PU_150X_mcRun4_realistic_v1_RV302_Run4D121_PU200-v1/GEN-SIM-DIGI-RAW",
             "deGun0PU":"/RelValDoubleEFlatPt1To100Dxy100GunProducer/CMSSW_20_1_0_pre1-150X_mcRun4_realistic_v1_RV302_Run4D121_noPU-v1/GEN-SIM-DIGI-RAW",
             "deGun200PU":"/RelValDoubleEFlatPt1To100Dxy100GunProducer/CMSSW_20_1_0_pre1-PU_150X_mcRun4_realistic_v1_RV302_Run4D121_PU200-v1/GEN-SIM-DIGI-RAW",
+            "ggH_125_30_50_b":"/HiddenGluGluH_mH-125_Phi-30_ctau-50_bbbb_TuneCP5_14TeV-pythia8/Phase2Fall26DIGI-PU200_200X_mcRun4_realistic_v1-v2/GEN-SIM-DIGI-RAW",
           }
 
 # cli_params = [x for tup in [[f"-{x}",y] for x,y in list(vars(args).items())] for x in tup]

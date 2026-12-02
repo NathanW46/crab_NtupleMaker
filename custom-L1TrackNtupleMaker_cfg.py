@@ -18,7 +18,8 @@ import argparse
 parser = argparse.ArgumentParser()
 parser.add_argument("-n", "--maxEvents", help="Number of events to run", type=int, default=1000)
 parser.add_argument("-s", "--sample", help="Sample to use", choices=["SUSY200PU", "SUSY0PU", "ttbar200PU", "ttbar0PU", 
-                                                                     "dMuGun200PU", "dMuGun0PU", "deGun200PU", "deGun0PU"], default="SUSY200PU")
+                                                                     "dMuGun200PU", "dMuGun0PU", "deGun200PU", "deGun0PU",
+                                                                     "ggH_125_30_50_b"], default="SUSY200PU")
 parser.add_argument("-t", "--nThreads", help="Number of cores/threads", type=int, default=1)
 parser.add_argument("--algo", help="Algorithm to use", 
                     choices=["HYBRID", "HYBRID_DISPLACED", "HYBRID_NEWKF", "HYBRID_SIM_DISPLACED", "HYBRID_SIM"], default="HYBRID")
@@ -37,7 +38,9 @@ samples = {
             "dMuGun200PU":"/RelValDoubleMuFlatPt1To100Dxy100GunProducer/CMSSW_20_1_0_pre1-PU_150X_mcRun4_realistic_v1_RV302_Run4D121_PU200-v1/GEN-SIM-DIGI-RAW",
             "deGun0PU":"/RelValDoubleEFlatPt1To100Dxy100GunProducer/CMSSW_20_1_0_pre1-150X_mcRun4_realistic_v1_RV302_Run4D121_noPU-v1/GEN-SIM-DIGI-RAW",
             "deGun200PU":"/RelValDoubleEFlatPt1To100Dxy100GunProducer/CMSSW_20_1_0_pre1-PU_150X_mcRun4_realistic_v1_RV302_Run4D121_PU200-v1/GEN-SIM-DIGI-RAW",
+            "ggH_125_30_50_b":"/HiddenGluGluH_mH-125_Phi-30_ctau-50_bbbb_TuneCP5_14TeV-pythia8/Phase2Fall26DIGI-PU200_200X_mcRun4_realistic_v1-v2/GEN-SIM-DIGI-RAW",
           }
+# gor ggH samples, numbers are mH, mPhi, and ctau. then what decay particles
 outfile = f"CMSSW20_{args.algo}_{args.sample}_{args.maxEvents}"
 if args.tag:
     outfile += f"-{args.tag}"
